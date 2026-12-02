@@ -1,0 +1,9 @@
+PackageIdentifier: TommiJalkanen.ThemeStudio
+PackageVersion: "2.2"
+InstallerType: inno
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/EliittiSika/ThemeStudio/releases/download/v2.2/ThemeStudio_Installer_v2.2.exe
+    InstallerSha256: D3AC417C70240ECA911B0E710A5077C041AE86B8EA310FC32B8CD64D9418CA89
+ManifestType: installer
+ManifestVersion: 1.28.0
