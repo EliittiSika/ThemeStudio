@@ -1,14 +1,14 @@
-# 🎨 Theme Studio V.2
+# 🎨 Theme Studio
 
-**Theme Studio V.2** is a comprehensive Windows desktop customization, theming, icon/cursor engineering, and batch image processing suite built with Python, CustomTkinter, and native Win32 APIs.
+**Theme Studio** is a comprehensive Windows desktop customization, theming, icon/cursor engineering, and batch image processing suite built with Python, CustomTkinter, and native Win32 APIs.
 
 ---
 
-## 🆕 What's New in V2.1 / Uutta versiossa V2.1
+## 🆕 What's New in v2.2 / Uutta versiossa v2.2
 
-* **🎨 Precision Font HEX Input / Tarkka HEX-värisyöttö fonteille:** Set exact typography and UI preview colors using direct HEX code input alongside the color picker. / Määritä fonttien värit tarkasti syöttämällä suoraan HEX-värikoodi.
-* **🌍 Fully Bilingual UI (FI / EN) / Täysin kaksikielinen käyttöliittymä:** Automatic system language detection with complete Finnish and English translations across the entire suite. / Täydellinen suomen- ja englanninkielinen käyttöliittymä automaattisella kielentunnistuksella.
-* **📦 Updated V2.1 Installer:** Packaged into a clean standalone installer (`ThemeStudio_Installer_v2.1.exe`) via Inno Setup 7. / Valmis asennusohjelma (`ThemeStudio_Installer_v2.1.exe`).
+* **🏷️ Clean Branding / Puhdas brändäys:** Removed `V.2` version suffixes from the application title and UI (`Theme Studio`). / Poistettu `V.2`-merkinnät sovelluksen otsikosta ja käyttöliittymästä (`Theme Studio`).
+* **🔗 Sidebar Footer / Sivupalkin alatunniste:** Added a clickable `#00FFFF` `dev.yhet80s.fi` link and `© 2026 Theme Studio` footer in the bottom-left corner of the sidebar. / Lisätty sivupalkin vasempaan alakulmaan klikattava `dev.yhet80s.fi`-linkki (`#00FFFF`) sekä `© 2026 Theme Studio` -merkintä.
+* **📄 License & Installer / Lisenssi ja asennuspaketti:** Updated the `LICENSE` file and Inno Setup script (`setup.iss`, `LicenseFile=LICENSE`, `ThemeStudio_Installer_v2.2.exe`). / Päivitetty `LICENSE`-tiedosto ja Inno Setup -asennusskripti (`setup.iss`, `LicenseFile=LICENSE`, `ThemeStudio_Installer_v2.2.exe`).
 
 ---
 
@@ -51,7 +51,7 @@
 
 ---
 
-## ✨ Key Features in V.2
+## ✨ Key Features
 
 ### 1. 🎨 Theme, Taskbar Transparency & File Explorer Manager
 * **System & Explorer Theme Control:** Switch seamlessly between **Dark**, **Light**, and **Mixed (Dark System / Light Apps)** modes, and toggle **Compact File Explorer Spacing**. Includes a one-click `explorer.exe` restart utility.
@@ -94,8 +94,8 @@
 ## 📥 Installation & Building from Source
 
 ### Option 1: Standalone Windows Installer (Recommended)
-1. Download **`ThemeStudio_Installer_v2.1.exe`** from the [Releases](https://github.com/EliittiSika/ThemeStudio/releases) page.
-2. Run the installer to set up Theme Studio V.2 with Start Menu and optional Desktop shortcuts.
+1. Download **`ThemeStudio_Installer_v2.2.exe`** from the [Releases](https://github.com/EliittiSika/ThemeStudio/releases) page.
+2. Run the installer to set up Theme Studio with Start Menu and optional Desktop shortcuts.
 
 ### Option 2: Run or Build from Source
 * **Prerequisites:** Windows 10 / 11 and Python 3.10+

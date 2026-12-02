@@ -1,8 +1,8 @@
-; Inno Setup 7 -skripti Theme Studio V.2:lle
-; Tekijä: tommi.jalkanen@gmail.com
+; Inno Setup 7 -skripti Theme Studio
+; Tekijä: Tommi Jalkanen (https://dev.yhet80s.fi)
 
 #define MyAppName "Theme Studio"
-#define MyAppVersion "2.1"
+#define MyAppVersion "2.2"
 #define MyAppPublisher "Tommi Jalkanen"
 #define MyAppExeName "theme_studio.exe"
 
@@ -11,10 +11,12 @@ AppId={{B8A19F23-441A-4E32-8C52-F8E32D15A19B}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
+AppPublisherURL=https://dev.yhet80s.fi
 DefaultDirName={autopf}\{#MyAppName}
 DisableProgramGroupPage=yes
+LicenseFile=LICENSE
 OutputDir=.
-OutputBaseFilename=ThemeStudio_Installer_v2.1
+OutputBaseFilename=ThemeStudio_Installer_v{#MyAppVersion}
 
 ; 1. Asennustiedoston (.exe) oma kuvake:
 SetupIconFile=installer_icon.ico

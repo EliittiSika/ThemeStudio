@@ -1,17 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-Theme Studio V.2
-
-Copyright (c) 2026 Tommi Jalkanen.
-All rights reserved.
-
-This software and its source code are proprietary.
-No part of this software may be copied, modified,
-distributed, published, sublicensed, reverse engineered,
-or used without the prior written permission of the
-copyright holder.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+Theme Studio
+Copyright (c) 2026 Tommi Jalkanen
+Licensed under the terms in the LICENSE file.
 """
 
 import os
@@ -28,6 +19,7 @@ import ctypes
 import winreg
 import hashlib
 import colorsys
+import webbrowser
 import tkinter as tk
 from tkinter import font as tkfont
 import customtkinter as ctk
@@ -55,7 +47,7 @@ LANG = get_system_language()
 
 TEXTS = {
     "FI": {
-        "theme_title": "Theme Studio V.2",
+        "theme_title": "Theme Studio",
         "browse": "Selaa...",
         "ready": "Valmis.",
         "image_gallery": "Kuvagalleria",
@@ -247,7 +239,7 @@ TEXTS = {
     },
 
     "EN": {
-        "theme_title": "Theme Studio V.2",
+        "theme_title": "Theme Studio",
         "browse": "Browse...",
         "ready": "Ready.",
         "image_gallery": "Image Gallery",
@@ -1309,58 +1301,74 @@ class ThemeApp(ctk.CTk):
         self.sidebar = ctk.CTkFrame(self, width=225, corner_radius=0)
         self.sidebar.grid(row=0, column=0, sticky="nsew")
 
-        title = ctk.CTkLabel(self.sidebar, text="🎨 Theme Studio V.2", font=ctk.CTkFont(size=20, weight="bold"))
+        title = ctk.CTkLabel(self.sidebar, text="🎨 Theme Studio", font=ctk.CTkFont(size=20, weight="bold"))
         title.pack(padx=20, pady=(25, 20))
 
         ctk.CTkButton(
-            self.sidebar, 
+            self.sidebar,
             text=f"🎨 {T['theme_taskbar']}",
             command=lambda: self.show_view("theme")
-            ).pack(padx=20, pady=6, fill="x")
+        ).pack(padx=20, pady=6, fill="x")
         ctk.CTkButton(
-            self.sidebar, 
+            self.sidebar,
             text=f"🖼️ {T['sidebar_gallery']}",
             command=lambda: self.show_view("gallery")
-            ).pack(padx=20, pady=6, fill="x")
+        ).pack(padx=20, pady=6, fill="x")
         ctk.CTkButton(
-            self.sidebar, 
-            text=f"💻 {T['sidebar_icons']}", 
+            self.sidebar,
+            text=f"💻 {T['sidebar_icons']}",
             command=lambda: self.show_view("icons")
-            ).pack(padx=20, pady=6, fill="x")
+        ).pack(padx=20, pady=6, fill="x")
         ctk.CTkButton(
-            self.sidebar, 
-            text=f"🖱️ {T['sidebar_cursors']}", 
+            self.sidebar,
+            text=f"🖱️ {T['sidebar_cursors']}",
             command=lambda: self.show_view("cursors")
-            ).pack(padx=20, pady=6, fill="x")
+        ).pack(padx=20, pady=6, fill="x")
         ctk.CTkButton(
-            self.sidebar, 
-            text=f"📁 {T['sidebar_folders']}", 
+            self.sidebar,
+            text=f"📁 {T['sidebar_folders']}",
             command=lambda: self.show_view("folders")
-            ).pack(padx=20, pady=6, fill="x")
+        ).pack(padx=20, pady=6, fill="x")
         ctk.CTkButton(
-            self.sidebar, 
-            text=f"⚙️ {T['sidebar_batch']}", 
+            self.sidebar,
+            text=f"⚙️ {T['sidebar_batch']}",
             command=lambda: self.show_view("img_mgr")
-            ).pack(padx=20, pady=6, fill="x")
+        ).pack(padx=20, pady=6, fill="x")
         ctk.CTkButton(
-            self.sidebar, 
-            text=f"💾 {T['sidebar_profiles']}", 
+            self.sidebar,
+            text=f"💾 {T['sidebar_profiles']}",
             command=lambda: self.show_view("profiles")
         ).pack(padx=20, pady=6, fill="x")
 
-        author_label = ctk.CTkLabel(
-            self.sidebar,
-            text="tommi.jalkanen@gmail.com\n© 2026 Theme Studio V.2",
-            font=ctk.CTkFont(size=10),
-            text_color="gray"
+        # Vasemman alakulman alatunniste (sama tyyli kuin Asset Vaultissa)
+        self.sidebar_footer = ctk.CTkFrame(self.sidebar, fg_color="transparent")
+        self.sidebar_footer.pack(side="bottom", fill="x", padx=20, pady=(4, 12))
+
+        self.brand_label = ctk.CTkLabel(
+            self.sidebar_footer,
+            text="dev.yhet80s.fi",
+            font=ctk.CTkFont(family="Segoe UI", size=12, weight="bold"),
+            text_color="#00FFFF",
+            cursor="hand2",
         )
-        author_label.pack(side="bottom", pady=(0, 10))
+        self.brand_label.pack(anchor="w")
+        self.brand_label.bind(
+            "<Button-1>", lambda _e: webbrowser.open("https://dev.yhet80s.fi")
+        )
+
+        self.copyright_label = ctk.CTkLabel(
+            self.sidebar_footer,
+            text="© 2026 Theme Studio",
+            font=ctk.CTkFont(family="Segoe UI", size=10),
+            text_color="gray60",
+        )
+        self.copyright_label.pack(anchor="w")
 
         btn_reset = ctk.CTkButton(
             self.sidebar, text=T["restore_defaults"], fg_color="#8B0000", hover_color="#5A0000",
             command=self.reset_defaults
         )
-        btn_reset.pack(side="bottom", padx=20, pady=(0, 15), fill="x")
+        btn_reset.pack(side="bottom", padx=20, pady=(0, 12), fill="x")
 
     def _build_main_views(self):
         # =========================================================
